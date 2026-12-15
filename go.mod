@@ -4,9 +4,9 @@ go 1.26.0
 
 require (
 	github.com/kubernetes-csi/external-snapshotter/client/v8 v8.0.0
-	github.com/migtools/oadp-non-admin v0.0.0-20261214135925-90fa42705021
+	github.com/migtools/oadp-non-admin v0.0.0-20261215085817-6da07e082634
 	github.com/openshift/api v0.0.0-20240912201240-0a8800162826
-	github.com/openshift/oadp-operator v1.0.2-0.20261214090025-91f55c6dcf17
+	github.com/openshift/oadp-operator v1.0.2-0.20261215052842-d9e7032cdcf1
 	github.com/openshift/oc v0.0.0-alpha.0.0.20250108103617-ae1bd9e4a75b
 	github.com/operator-framework/api v0.26.0
 	github.com/spf13/cobra v1.8.1
@@ -127,6 +127,6 @@ require (
 	sigs.k8s.io/yaml v1.4.0 // indirect
 )
 
-replace github.com/vmware-tanzu/velero => github.com/openshift/velero v0.10.2-0.20261214132317-3ebc7cc1787a
+replace github.com/vmware-tanzu/velero => github.com/openshift/velero v0.10.2-0.20261215004204-837d33b38add
 
 exclude github.com/kcp-dev/kcp/sdk v0.0.0-00010101000000-000000000000
