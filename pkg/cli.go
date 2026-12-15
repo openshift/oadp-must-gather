@@ -16,8 +16,8 @@ import (
 	ocadminspect "github.com/openshift/oc/pkg/cli/admin/inspect"
 	operatorsv1alpha1 "github.com/operator-framework/api/pkg/operators/v1alpha1"
 	"github.com/spf13/cobra"
-	velerov1 "github.com/vmware-tanzu/velero/pkg/apis/velero/v1"
-	velerov2alpha1 "github.com/vmware-tanzu/velero/pkg/apis/velero/v2alpha1"
+	velerov1 "github.com/velero-io/velero/pkg/apis/velero/v1"
+	velerov2alpha1 "github.com/velero-io/velero/pkg/apis/velero/v2alpha1"
 	corev1 "k8s.io/api/core/v1"
 	storagev1 "k8s.io/api/storage/v1"
 	"k8s.io/cli-runtime/pkg/genericiooptions"
@@ -119,12 +119,12 @@ For more information, check OADP must-gather documentation: https://docs.redhat.
 			}
 			err = velerov1.AddToScheme(clusterClient.Scheme())
 			if err != nil {
-				fmt.Printf(addToSchemeError, "github.com/vmware-tanzu/velero/pkg/apis/velero/v1", err)
+				fmt.Printf(addToSchemeError, "github.com/velero-io/velero/pkg/apis/velero/v1", err)
 				return err
 			}
 			err = velerov2alpha1.AddToScheme(clusterClient.Scheme())
 			if err != nil {
-				fmt.Printf(addToSchemeError, "github.com/vmware-tanzu/velero/pkg/apis/velero/v2alpha1", err)
+				fmt.Printf(addToSchemeError, "github.com/velero-io/velero/pkg/apis/velero/v2alpha1", err)
 				return err
 			}
 
