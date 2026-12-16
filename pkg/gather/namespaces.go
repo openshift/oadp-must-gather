@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	velerov1 "github.com/vmware-tanzu/velero/pkg/apis/velero/v1"
-	"github.com/vmware-tanzu/velero/pkg/cmd/util/downloadrequest"
+	velerov1 "github.com/velero-io/velero/pkg/apis/velero/v1"
+	"github.com/velero-io/velero/pkg/cmd/util/downloadrequest"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -77,7 +77,7 @@ func BackupWorkloadNamespaces(ctx context.Context, clusterClient client.Client, 
 	}
 
 	writeTo := &bytes.Buffer{}
-	if err := downloadrequest.Stream(ctx, clusterClient, backup.Namespace, backup.Name, velerov1.DownloadTargetKindBackupResourceList, writeTo, timeout, skipTLS, ""); err != nil {
+	if err := downloadrequest.StreamWithBSLCACert(ctx, clusterClient, backup.Namespace, backup.Name, velerov1.DownloadTargetKindBackupResourceList, writeTo, timeout, skipTLS, "", "", ""); err != nil {
 		return nil, err
 	}
 
@@ -108,7 +108,7 @@ func RestoreWorkloadNamespaces(ctx context.Context, clusterClient client.Client,
 	}
 
 	writeTo := &bytes.Buffer{}
-	if err := downloadrequest.Stream(ctx, clusterClient, restore.Namespace, restore.Name, velerov1.DownloadTargetKindRestoreResourceList, writeTo, timeout, skipTLS, ""); err != nil {
+	if err := downloadrequest.StreamWithBSLCACert(ctx, clusterClient, restore.Namespace, restore.Name, velerov1.DownloadTargetKindRestoreResourceList, writeTo, timeout, skipTLS, "", "", ""); err != nil {
 		return nil, err
 	}
 
