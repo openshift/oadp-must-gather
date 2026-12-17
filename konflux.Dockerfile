@@ -22,8 +22,8 @@ RUN CGO_ENABLED=1 GOOS=linux go build -a -mod=mod -tags strictfipsruntime -o ./k
 #       W W W    A  A    R R      N  NN     I     N  NN    G   G      #
 #        W W     A  A    R  RR    N   N    III    N   N     GGG       #
 #                                                                     #
-#  Any changes to the `velero` and `restic` sections below must also  #
-#  be reconciled in oadp-velero/Dockerfile.in for consistency.        #
+#  Any changes to the `velero` section below must also be reconciled    #
+#  in oadp-velero/Dockerfile.in for consistency.                        #
 #######################################################################
 # BEGIN                                                               #
 #######################################################################
@@ -32,11 +32,6 @@ RUN CGO_ENABLED=1 GOOS=linux go build -a -mod=mod -tags strictfipsruntime -o ./k
 WORKDIR /workspace/velero/
 ENV GOEXPERIMENT strictfipsruntime
 RUN CGO_ENABLED=1 GOOS=linux go build -a -mod=mod -ldflags '-X github.com/vmware-tanzu/velero/pkg/buildinfo.Version=v1.16.1-OADP' -tags strictfipsruntime -o ./bin/velero ./cmd/velero
-
-# restic
-WORKDIR /workspace/restic/
-ENV GOEXPERIMENT strictfipsruntime
-RUN CGO_ENABLED=1 GOOS=linux go build -a -mod=mod -tags strictfipsruntime -o ./bin/restic ./cmd/restic
 
 #######################################################################
 # END                                                                 #
@@ -48,7 +43,6 @@ FROM registry.redhat.io/ubi9/ubi:latest
 RUN dnf -y install openssl rsync tar gzip && dnf -y reinstall tzdata && dnf -y clean all
 
 COPY --from=builder /workspace/velero/bin/velero /usr/bin/velero
-COPY --from=builder /workspace/restic/bin/restic /usr/bin/restic
 COPY --from=builder /workspace/kopia/kopia /usr/bin/kopia
 COPY --from=builder /workspace/gather /usr/bin/gather
 COPY --from=builder /workspace/deprecated/gather_* /usr/bin/
